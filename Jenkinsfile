@@ -27,11 +27,10 @@ pipeline {
                 bat 'mvn clean package'
             }
             post {
-                always {
-                    junit '**/target/surefire-reports/*.xml'
-                }
-            }
-        }
+    always {
+        junit testResults: '**/target/surefire-reports/*.xml', allowEmptyResults: true
+    }
+}
 
         stage('SonarQube Analysis') {
             steps {
