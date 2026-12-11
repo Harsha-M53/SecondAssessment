@@ -36,19 +36,15 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                echo 'Starting SonarQube analysis'
-
-                withSonarQubeEnv('SonarQube-Local') {
-                    withCredentials([
-                        string(credentialsId: 'sonar-token',
-                               variable: 'SONAR_TOKEN')
-                    ]) {
-                        bat 'mvn sonar:sonar -Dsonar.token=%SONAR_TOKEN%'
-                    }
-                }
-            }
+    steps {
+        withCredentials([
+            string(credentialsId: 'sonar-token',
+                   variable: 'SONAR_TOKEN')
+        ]) {
+            bat 'mvn sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=%SONAR_TOKEN%'
         }
+    }
+}
     }
 
     post {
